@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Chalkboard";
+  src: url("../fonts/Chalkboard.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Chalkaholic";
+  src: url("../fonts/Chalkaholic.otf") format("opentype");
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-slate-dark: #1d2935;
+  --color-gold: #f5b550;
+  --color-gold-hover: #f3aa36;
+  --color-sage: #748c6c;
+  --color-sage-dark: #6b8b60;
+  --color-coral: #ff6961;
+  --color-coral-hover: #fa584f;
+  --color-success: #31a24c;
+  --color-ranking-bronze: #abcdef;
+
+  --font-chalkboard: "Chalkboard", "Trebuchet MS", sans-serif;
+  --font-chalkaholic: "Chalkaholic", "Trebuchet MS", sans-serif;
+  --font-body: "Trebuchet MS", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Trebuchet MS", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+input,
+button,
+textarea {
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+/* Speech bubble */
+.bubble {
+  border-radius: 5px;
+  box-shadow: 0 0 6px #b2b2b2;
+  display: inline-block;
+  padding: 10px 18px;
+  position: relative;
+  vertical-align: top;
+  float: left;
+  clear: both;
+  margin: 5px 45px 5px 20px;
+}
+
+.bubble::before {
+  content: "\00a0";
+  display: block;
+  height: 16px;
+  position: absolute;
+  top: 11px;
+  transform: rotate(29deg) skew(-35deg);
+  width: 20px;
+  box-shadow: -2px 2px 2px 0 rgba(178, 178, 178, 0.4);
+  left: -9px;
+}
+
+.bubble-sage {
+  background-color: #6b8b60;
+}
+
+.bubble-sage::before {
+  background-color: #6b8b60;
+}
+
+.bubble-coral {
+  background-color: #ff6961;
+}
+
+.bubble-coral::before {
+  background-color: #ff6961;
 }
