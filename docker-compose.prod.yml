@@ -1,0 +1,29 @@
+# Socket server + Redis for the EC2 box.
+# ERP already owns port 80, so this publishes 8080. Cloudflare reaches it only
+# through an Origin Rule that rewrites the destination port for the socket
+# hostname to 8080 (see the deploy steps).
+# Set CLIENT_ORIGIN to the deployed front end, e.g. https://trivia.leamariel.dev
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  server:
+    platform: linux/amd64
+    build:
+      context: ./server
+    restart: unless-stopped
+    environment:
+      PORT: 4000
+      REDIS_URL: redis://redis:6379
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:?Set CLIENT_ORIGIN to the front-end URL}
+    ports:
+      - "${HOST_PORT:-8080}:4000"
+    depends_on:
+      - redis
+
+volumes:
+  redis-data:

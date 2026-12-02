@@ -36,7 +36,13 @@ interface Room {
   users: User[];
 }
 
-const PORT = 4000;
+const PORT = Number(process.env.PORT) || 4000;
+const allowedOrigins = (
+  process.env.CLIENT_ORIGIN ?? "http://localhost:3000,http://localhost:3001"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 const NEW_USER_EVENT = "newUserEvent";
 const USERNAME_TAKEN_EVENT = "userNameTaken";
 const KICKED_EVENT = "kickedEvent";
@@ -53,7 +59,7 @@ const DOUBLE_EVENT = "doubleEvent";
 const ROOM = "room";
 
 const server = createServer();
-const io = new Server(server, { cors: { origin: "*" } });
+const io = new Server(server, { cors: { origin: allowedOrigins } });
 
 io.on("connection", async (socket) => {
   const { roomId, userName } = socket.handshake.query as Record<string, string>;
